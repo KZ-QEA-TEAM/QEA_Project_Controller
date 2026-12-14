@@ -4,11 +4,6 @@
 #include <esp_wifi.h>
 #include <math.h>
 #include <string.h>
-<<<<<<< HEAD
-=======
-
-#include "RemotePacket.h"
->>>>>>> 2169178a5ad2c3a842c5585f0faae07ed4fb8b09
 
 #include "RemotePacket.h"
 
@@ -27,16 +22,6 @@ void sendString(const String& value) {
   Serial.println(value);
 }
 //获取遥感x值 左到右 -1~1
-<<<<<<< HEAD
-int32_t readJoystickX() {
-  float v = (analogRead(JOYSTICK_X_PIN) / 4095.0f) * 2.0f - 1.0f;
-  return (int32_t)((abs(v) < 0.1f ? 0.0f : -v) * 1000u);
-}
-//获取遥感y值 下到上 -1~1
-int32_t readJoystickY() {
-  float v = (analogRead(JOYSTICK_Y_PIN) / 4095.0f) * 2.0f - 1.0f;
-  return (int32_t)((abs(v) < 0.1f ? 0.0f : v) * 1000u);
-=======
 int16_t readJoystickX() {
   float v = (analogRead(JOYSTICK_X_PIN) / 4095.0f) * 2.0f - 1.0f;
   return (int16_t)((abs(v) < 0.1f ? 0.0f : -v) * 1000);
@@ -45,7 +30,6 @@ int16_t readJoystickX() {
 int16_t readJoystickY() {
   float v = (analogRead(JOYSTICK_Y_PIN) / 4095.0f) * 2.0f - 1.0f;
   return (int16_t)((abs(v) < 0.1f ? 0.0f : v) * 1000);
->>>>>>> 2169178a5ad2c3a842c5585f0faae07ed4fb8b09
 }
 //获取按钮是否被点击 但是传输数据时不需要调用这个函数 直接发送下方的bool AutoMode
 bool buttonPressed() {
@@ -122,11 +106,7 @@ bool sendState(float x, float y, uint8_t autoMode) {
   packet.x = x;
   packet.y = y;
   packet.version = remote::kProtocolVersion;
-<<<<<<< HEAD
   packet.autoMode = autoMode;
-=======
-  packet.autoMode = autoMode ? 1 : 0;
->>>>>>> 2169178a5ad2c3a842c5585f0faae07ed4fb8b09
 
   const esp_err_t result = esp_now_send(
       BOAT_MAC, reinterpret_cast<const uint8_t*>(&packet), sizeof(packet));
@@ -160,13 +140,8 @@ void loop() {
     AutoMode = (AutoMode + 1) % 3;
   }
 
-<<<<<<< HEAD
-  int32_t joystickX = readJoystickX();
-  int32_t joystickY = readJoystickY();
-=======
   int16_t joystickX = readJoystickX();
   int16_t joystickY = readJoystickY();
->>>>>>> 2169178a5ad2c3a842c5585f0faae07ed4fb8b09
 
   //调试性代码 用于串口查看数据
   {
@@ -174,19 +149,11 @@ void loop() {
     sendString(_Mode);
   }
   {
-<<<<<<< HEAD
     String _Xvalue = "Joystick X: " + String(joystickX);
     sendString(_Xvalue);
   }
   {
     String _Yvalue = "Joystick Y: " + String(joystickY);
-=======
-    String _Xvalue = "Joystick X: " + String(joystickX, 2);
-    sendString(_Xvalue);
-  }
-  {
-    String _Yvalue = "Joystick Y: " + String(joystickY, 2);
->>>>>>> 2169178a5ad2c3a842c5585f0faae07ed4fb8b09
     sendString(_Yvalue);
   }
 
