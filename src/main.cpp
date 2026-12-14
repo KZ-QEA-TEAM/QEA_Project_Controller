@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "Display.h"
 #include "RemotePacket.h"
 
 constexpr uint8_t JOYSTICK_X_PIN = 4;
@@ -17,6 +18,9 @@ constexpr uint8_t BOAT_MAC[6] = {0xC4, 0x9E, 0x7E, 0x3A, 0xA1, 0x24};
 
 bool radioReady = false;
 uint32_t sequence = 0;
+
+// ===== 屏幕显存：宽 240 × 高 320，每格一个 RGB565 颜色 =====
+uint16_t (*screen)[display::WIDTH] = nullptr;
 
 void sendString(const String& value) {
   Serial.println(value);
@@ -129,6 +133,11 @@ void setup() {
   pinMode(JOYSTICK_SW_PIN, INPUT_PULLUP);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   radioReady = startRadio();
+
+  delay(3000);
+  // 显示屏：初始化，拿到 240×320 的显存；后台任务开始自动刷屏
+  screen = display::begin();
+  display::fill(screen, display::BLUE);   // 整屏涂蓝
 }
 //0 手动 1 半自动 2 全自动
 uint8_t AutoMode = 0;
@@ -142,7 +151,7 @@ void loop() {
 
   int16_t joystickX = readJoystickX();
   int16_t joystickY = readJoystickY();
-
+/*
   //调试性代码 用于串口查看数据
   {
     String _Mode = "AutoMode: " + String(AutoMode == 0 ? "Manual" : (AutoMode == 1 ? "Semi-Auto" : "Full-Auto"));
@@ -156,7 +165,7 @@ void loop() {
     String _Yvalue = "Joystick Y: " + String(joystickY, 2);
     sendString(_Yvalue);
   }
-
+*/
   sendState(joystickX, joystickY, AutoMode);
 
   delay(20);
